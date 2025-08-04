@@ -108,7 +108,7 @@ public class CPersonaje {
 				personaje.setInteligencia(rs.getInt("Inteligencia"));
 				personaje.setSabiduria(rs.getInt("Sabiduria"));
 				personaje.setCarisma(rs.getInt("Carisma"));
-				
+
 				System.out.println(personaje.getNombrePersonaje());
 			}
 
@@ -148,8 +148,7 @@ public class CPersonaje {
 	public void buscarPersonajes(DefaultTableModel model) {
 		try {
 			Statement estatuto = ConexionBDSQLServer.GetConexion().createStatement();
-			sql = "Select P.NombrePersonaje, P.Nivel, C.Nombre, SC.Nombre, R.NombreRaza "
-					+ "From Personajes P "
+			sql = "Select P.NombrePersonaje, P.Nivel, C.Nombre, SC.Nombre, R.NombreRaza " + "From Personajes P "
 					+ "INNER JOIN Clases C On C.Id_Clase=P.Id_Clase "
 					+ "Inner Join Subclases SC On SC.Id_Subclase = P.Id_Subclase "
 					+ "Inner Join Razas R On R.Id_Raza=P.Id_Raza ";
@@ -342,15 +341,15 @@ public class CPersonaje {
 		String sql = "SELECT Id_Personaje FROM Personajes WHERE NombrePersonaje = ? ";
 
 		try (Connection conexion = ConexionBDSQLServer.GetConexion();
-				PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+			PreparedStatement sentencia = conexion.prepareStatement(sql)) {
 
 			sentencia.setString(1, nombrePersonaje);
-			
+
 			ResultSet rs = sentencia.executeQuery();
-			
+
 			if (rs.next()) {
-                idPersonaje = rs.getInt("Id_Personaje");
-            }
+				idPersonaje = rs.getInt("Id_Personaje");
+			}
 		} catch (SQLException e) {
 			e.printStackTrace();
 			JOptionPane.showMessageDialog(null, "Error al obtener ID del personaje", "Error",
@@ -365,8 +364,7 @@ public class CPersonaje {
 		PreparedStatement pst = null;// Variable PreparedStatement
 		// Se genear una variables que optiene la conexi�n ala base de Datos
 		conexion = ConexionBDSQLServer.GetConexion(); // sqlserver
-		sql = "Select P.NombrePersonaje, P.Nivel, C.Nombre, SC.Nombre, R.NombreRaza "
-				+ "From Personajes P "
+		sql = "Select P.NombrePersonaje, P.Nivel, C.Nombre, SC.Nombre, R.NombreRaza " + "From Personajes P "
 				+ "INNER JOIN Clases C On C.Id_Clase=P.Id_Clase "
 				+ "Inner Join Subclases SC On SC.Id_Subclase = P.Id_Subclase "
 				+ "Inner Join Razas R On R.Id_Raza=P.Id_Raza "
@@ -379,9 +377,9 @@ public class CPersonaje {
 			pst.setInt(2, registrosPorPagina);
 
 			ResultSet rs = pst.executeQuery();
- 
+
 			int C = 5;
-			
+
 			model.setRowCount(0); // Limpiar tabla
 			while (rs.next()) {
 				Object[] fila = new Object[C];

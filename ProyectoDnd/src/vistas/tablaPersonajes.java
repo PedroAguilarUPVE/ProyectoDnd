@@ -26,8 +26,8 @@ public class tablaPersonajes extends JDialog {
 	private static final long serialVersionUID = 1L;
 	private final JPanel contentPanel = new JPanel();
 	private JTable tablePersonajes;
-	private JButton okButton;
-	private JButton cancelButton;
+	private JButton btnOk;
+	private JButton btnCancel;
 	public int idPersonaje = -1;
 	private Object Padre;
 	private JScrollPane miBarra;
@@ -95,24 +95,24 @@ public class tablaPersonajes extends JDialog {
 		btnUltPerson.setBounds(238, 210, 61, 21);
 		contentPanel.add(btnUltPerson);
 
-		okButton = new JButton("OK");
-		okButton.setFont(new Font("Tahoma", Font.PLAIN, 8));
-		okButton.setBounds(304, 210, 45, 21);
-		contentPanel.add(okButton);
-		okButton.setActionCommand("OK");
-		getRootPane().setDefaultButton(okButton);
+		btnOk = new JButton("OK");
+		btnOk.setFont(new Font("Tahoma", Font.PLAIN, 8));
+		btnOk.setBounds(304, 210, 45, 21);
+		contentPanel.add(btnOk);
+		btnOk.setActionCommand("OK");
+		getRootPane().setDefaultButton(btnOk);
 
-		cancelButton = new JButton("Cancel");
-		cancelButton.setFont(new Font("Tahoma", Font.PLAIN, 8));
-		cancelButton.setBounds(354, 210, 63, 21);
-		contentPanel.add(cancelButton);
-		cancelButton.setActionCommand("Cancel");
+		btnCancel = new JButton("Cancel");
+		btnCancel.setFont(new Font("Tahoma", Font.PLAIN, 8));
+		btnCancel.setBounds(354, 210, 63, 21);
+		contentPanel.add(btnCancel);
+		btnCancel.setActionCommand("Cancel");
 		
 		buscarPersonajesConTableModel();
 		ManejadorBotones EscuchadorBotones = new ManejadorBotones();
 		
-		cancelButton.addActionListener(EscuchadorBotones);
-		okButton.addActionListener(EscuchadorBotones);
+		btnCancel.addActionListener(EscuchadorBotones);
+		btnOk.addActionListener(EscuchadorBotones);
 		btnUltPerson.addActionListener(EscuchadorBotones);
 		btnSigPerson.addActionListener(EscuchadorBotones);
 		btnAntPerson.addActionListener(EscuchadorBotones);
@@ -165,13 +165,12 @@ public class tablaPersonajes extends JDialog {
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			// TODO Auto-generated method stub
-			if (e.getSource().equals(okButton)) {
-				idPersonaje = CPersonaje
-						.obtenerIdPersonaje(tablePersonajes.getValueAt(tablePersonajes.getSelectedRow(), 0).toString());
+			if (e.getSource().equals(btnOk)) {
+				idPersonaje = CPersonaje.obtenerIdPersonaje(tablePersonajes.getValueAt(tablePersonajes.getSelectedRow(), 0).toString());
 				editarPersonajeSeleccionado();
 				dispose();
 			}
-			if (e.getSource().equals(cancelButton)) {
+			if (e.getSource().equals(btnCancel)) {
 				idPersonaje = -1;
 				editarPersonajeSeleccionado();
 				dispose();

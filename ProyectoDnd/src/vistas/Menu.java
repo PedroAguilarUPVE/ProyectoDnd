@@ -11,8 +11,10 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
 import javax.swing.JRadioButton;
+import javax.swing.border.EmptyBorder;
+
+import modelos.OLogin;
 
 /**
  * Clase Menu es la ventana principal a ejecutarse al iniciar el proyecto
@@ -30,15 +32,16 @@ public class Menu extends JFrame {
 	private Locale Idioma;
 	private ResourceBundle et;
 	private JButton btnTablas;
-	public panelesJtables tablas;
 	private JButton btnCrearPartida;
-	public CrearPartida Partidas;
 	private JButton btnCrearRazas;
 	private JButton btnCrearSubclases;
 	private JRadioButton rdbtnIngles;
 	private JRadioButton rdbtnEspanol;
 	private ButtonGroup grupoIdioma = new ButtonGroup();
 	private JLabel lblIdioma;
+	private JButton btnLogin;
+	private OLogin login;
+	private boolean Ingreso = false;
 
 	/**
 	 * Metodo main Se ejecuta al iniciar la clase. Invoca al contructor de la
@@ -80,23 +83,23 @@ public class Menu extends JFrame {
 		contentPane.add(lblTituloMenu);
 
 		btnPersonajes = new JButton(et.getString("hojaPersonaje"));
-		btnPersonajes.setBounds(115, 74, 185, 20);
+		btnPersonajes.setBounds(10, 75, 185, 20);
 		contentPane.add(btnPersonajes);
 
 		btnCrearRazas = new JButton(et.getString("crearRazas"));
-		btnCrearRazas.setBounds(10, 105, 185, 20);
+		btnCrearRazas.setBounds(220, 105, 185, 20);
 		contentPane.add(btnCrearRazas);
 
 		btnCrearClases = new JButton(et.getString("crearClases"));
-		btnCrearClases.setBounds(220, 105, 185, 20);
+		btnCrearClases.setBounds(10, 105, 185, 20);
 		contentPane.add(btnCrearClases);
 
 		btnCrearSubclases = new JButton(et.getString("crearSubclases"));
-		btnCrearSubclases.setBounds(115, 136, 185, 20);
+		btnCrearSubclases.setBounds(10, 135, 185, 20);
 		contentPane.add(btnCrearSubclases);
 
 		btnTablas = new JButton(et.getString("VerTablas"));
-		btnTablas.setBounds(115, 198, 185, 20);
+		btnTablas.setBounds(220, 75, 185, 20);
 		contentPane.add(btnTablas);
 
 		btnCrearPartida = new JButton(et.getString("CrearPartida"));
@@ -116,9 +119,14 @@ public class Menu extends JFrame {
 		lblIdioma = new JLabel(et.getString("Idioma"));
 		lblIdioma.setBounds(20, 240, 80, 20);
 		contentPane.add(lblIdioma);
+		
+		btnLogin = new JButton("dicLogin");
+		btnLogin.setBounds(10, 197, 185, 20);
+		contentPane.add(btnLogin);
 
 		ManejadorBoton EscuchadorBotones = new ManejadorBoton();
 
+		btnLogin.addActionListener(EscuchadorBotones);
 		btnTablas.addActionListener(EscuchadorBotones);
 		btnPersonajes.addActionListener(EscuchadorBotones);
 		btnCrearClases.addActionListener(EscuchadorBotones);
@@ -155,11 +163,11 @@ public class Menu extends JFrame {
 			}
 
 			if (e.getSource().equals(btnTablas)) {
-				tablas = new panelesJtables(Menu.this, true, Idioma);
+				panelesJtables tablas = new panelesJtables(Menu.this, true, Idioma);
 				tablas.setVisible(true);
 			}
 			if (e.getSource().equals(btnCrearPartida)) {
-				Partidas = new CrearPartida(Menu.this, true, Idioma);
+				ListaPartidas Partidas = new ListaPartidas(Menu.this, true, Idioma);
 				Partidas.setVisible(true);
 			}
 
@@ -171,6 +179,13 @@ public class Menu extends JFrame {
 				Idioma = new Locale("es", "MX");
 				ActualizarMenu(Idioma);
 			}
+			if (e.getSource().equals(btnLogin)) {
+				VLogin nuevoLogin = new VLogin(Menu.this, true, Idioma);
+				nuevoLogin.setVisible(true);
+				login = nuevoLogin.login;
+				System.out.println(login.getUsuario());
+			}
+			
 		}
 	}
 
@@ -190,4 +205,7 @@ public class Menu extends JFrame {
 		lblIdioma.setText(et.getString("Idioma") );
 
 	}
+	
+	
+	
 }

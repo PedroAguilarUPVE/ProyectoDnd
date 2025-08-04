@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"conexion"},{"l":"controladores"},{"l":"modelos"},{"l":"vistas"}];updateSearchResults();

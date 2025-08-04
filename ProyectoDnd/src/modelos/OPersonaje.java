@@ -8,6 +8,7 @@ package modelos;
 public class OPersonaje {
 
 	int id_Personaje;
+	int id_login;
 	String NombrePersonaje;
 	int Nivel;
 	int id_Clase;
@@ -33,6 +34,20 @@ public class OPersonaje {
 	public void setId_Personaje(int id_Personaje) {
 		this.id_Personaje = id_Personaje;
 	}
+	
+	/**
+	 * @return the id_login
+	 */
+	public int getId_login() {
+		return id_login;
+	}
+	/**
+	 * @param id_login the id_login to set
+	 */
+	public void setId_login(int id_login) {
+		this.id_login = id_login;
+	}
+	
 	/**
 	 * @return the nombrePersonaje
 	 */
