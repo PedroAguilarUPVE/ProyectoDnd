@@ -26,6 +26,7 @@ import controladores.CPersonaje;
 import controladores.CRaza;
 import controladores.CSubclase;
 import modelos.OClase;
+import modelos.OLogin;
 import modelos.ORaza;
 import modelos.OSubclase;
 import net.sf.jasperreports.engine.JRException;
@@ -73,7 +74,7 @@ public class panelesJtables extends JDialog {
 	private ORaza razaSeleccionada;
 	private JButton btnReportePerson;
 
-	public panelesJtables(Frame parent, boolean modal, Locale idioma) {
+	public panelesJtables(Frame parent, boolean modal, Locale idioma, OLogin login) {
 		super(parent, modal);
 		Idioma = idioma;
 		et = ResourceBundle.getBundle("properties/dic", idioma);

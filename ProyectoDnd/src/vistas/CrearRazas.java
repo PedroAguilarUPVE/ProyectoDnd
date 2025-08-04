@@ -21,6 +21,7 @@ import javax.swing.border.EmptyBorder;
 import controladores.CClase;
 import controladores.CRaza;
 import modelos.OClase;
+import modelos.OLogin;
 import modelos.ORaza;
 
 /**
@@ -61,9 +62,10 @@ public class CrearRazas extends JDialog {
 	 *               hija
 	 * @param Idioma Clase Locale Hereda el parametro tipo Locale de la clase padre,
 	 *               para la seleccion de idioma
+	 * @param login 
 	 * @param i
 	 */
-	public CrearRazas(Frame parent, boolean modal, Locale Idioma, int IdRaza) {
+	public CrearRazas(Frame parent, boolean modal, Locale Idioma, int IdRaza, OLogin login) {
 		super(parent, modal);
 		et = ResourceBundle.getBundle("properties/dic", Idioma);
 		setTitle(et.getString("crearClases"));

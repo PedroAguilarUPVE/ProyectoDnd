@@ -13,6 +13,8 @@ import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.border.EmptyBorder;
 
+import modelos.OLogin;
+
 public class ListaPartidas extends JFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -34,8 +36,9 @@ public class ListaPartidas extends JFrame {
 	 * @param idioma
 	 * @param b
 	 * @param menu
+	 * @param login 
 	 */
-	public ListaPartidas(Menu menu, boolean b, Locale idioma) {
+	public ListaPartidas(Menu menu, boolean b, Locale idioma, OLogin login) {
 		this.Idioma = idioma;
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 450, 300);

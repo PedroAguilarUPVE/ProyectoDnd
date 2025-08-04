@@ -136,6 +136,7 @@ public class Menu extends JFrame {
 		rdbtnEspanol.addActionListener(EscuchadorBotones);
 		rdbtnIngles.addActionListener(EscuchadorBotones);
 
+		ChecarIngreso();
 	}
 
 	/**
@@ -146,28 +147,28 @@ public class Menu extends JFrame {
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			if (e.getSource().equals(btnPersonajes)) {
-				CrearPersonaje Personaje = new CrearPersonaje(Menu.this, true, Idioma, 0);
+				CrearPersonaje Personaje = new CrearPersonaje(Menu.this, true, Idioma, 0,login);
 				Personaje.setVisible(true);
 			}
 			if (e.getSource().equals(btnCrearClases)) {
-				CrearClases Clases = new CrearClases(Menu.this, true, Idioma, 0);
+				CrearClases Clases = new CrearClases(Menu.this, true, Idioma, 0,login);
 				Clases.setVisible(true);
 			}
 			if (e.getSource().equals(btnCrearRazas)) {
-				CrearRazas Razas = new CrearRazas(Menu.this, true, Idioma, 0);
+				CrearRazas Razas = new CrearRazas(Menu.this, true, Idioma, 0,login);
 				Razas.setVisible(true);
 			}
 			if (e.getSource().equals(btnCrearSubclases)) {
-				CrearSubclases Subclases = new CrearSubclases(Menu.this, true, Idioma, 0);
+				CrearSubclases Subclases = new CrearSubclases(Menu.this, true, Idioma, 0,login);
 				Subclases.setVisible(true);
 			}
 
 			if (e.getSource().equals(btnTablas)) {
-				panelesJtables tablas = new panelesJtables(Menu.this, true, Idioma);
+				panelesJtables tablas = new panelesJtables(Menu.this, true, Idioma,login);
 				tablas.setVisible(true);
 			}
 			if (e.getSource().equals(btnCrearPartida)) {
-				ListaPartidas Partidas = new ListaPartidas(Menu.this, true, Idioma);
+				ListaPartidas Partidas = new ListaPartidas(Menu.this, true, Idioma,login);
 				Partidas.setVisible(true);
 			}
 
@@ -184,6 +185,8 @@ public class Menu extends JFrame {
 				nuevoLogin.setVisible(true);
 				login = nuevoLogin.login;
 				System.out.println(login.getUsuario());
+				Ingreso=(login.getId_login() != -1);
+				ChecarIngreso();
 			}
 			
 		}
@@ -204,6 +207,17 @@ public class Menu extends JFrame {
 		rdbtnIngles.setText(et.getString("Ingles"));
 		lblIdioma.setText(et.getString("Idioma") );
 
+	}
+
+	public void ChecarIngreso() {
+		// TODO Auto-generated method stub
+		btnCrearPartida.setEnabled(Ingreso);
+		btnCrearClases.setEnabled(Ingreso);
+		btnCrearRazas.setEnabled(Ingreso);
+		btnCrearSubclases.setEnabled(Ingreso);
+		btnPersonajes.setEnabled(Ingreso);
+		btnTablas.setEnabled(Ingreso);
+		
 	}
 	
 	

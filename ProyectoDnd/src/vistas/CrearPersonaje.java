@@ -48,6 +48,7 @@ import controladores.CPersonaje;
 import controladores.CRaza;
 import controladores.CSubclase;
 import modelos.OEstadisticas;
+import modelos.OLogin;
 import modelos.OPersonaje;
 import javax.swing.ListSelectionModel;
 
@@ -124,8 +125,9 @@ public class CrearPersonaje extends JDialog {
 	 * @param Idioma         Clase Locale Hereda el parametro tipo Locale de la
 	 *                       clase padre, para la seleccion de idioma
 	 * @param idSeleccionado
+	 * @param login 
 	 */
-	public CrearPersonaje(Frame parent, boolean modal, Locale Idioma, int idSeleccionado) { // Hoja De Personaje
+	public CrearPersonaje(Frame parent, boolean modal, Locale Idioma, int idSeleccionado, OLogin login) { // Hoja De Personaje
 		super(parent, modal);// se inicializa el constructor super
 		setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 		CrearPersonaje.Idioma = Idioma;

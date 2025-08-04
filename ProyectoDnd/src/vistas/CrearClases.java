@@ -21,6 +21,7 @@ import javax.swing.border.EmptyBorder;
 
 import controladores.CClase;
 import modelos.OClase;
+import modelos.OLogin;
 
 /**
  * Clase crear clases. Maneja la creacion de clases y razas y su insercion en la
@@ -50,9 +51,10 @@ public class CrearClases extends JDialog {
 	 *                hija
 	 * @param Idioma  Clase Locale Hereda el parametro tipo Locale de la clase
 	 *                padre, para la seleccion de idioma
+	 * @param login 
 	 * @param integer
 	 */
-	public CrearClases(Frame parent, boolean modal, Locale Idioma, Integer IdClase) {
+	public CrearClases(Frame parent, boolean modal, Locale Idioma, Integer IdClase, OLogin login) {
 		super(parent, modal);
 		et = ResourceBundle.getBundle("properties/dic", Idioma);
 		setTitle(et.getString("crearClases"));
